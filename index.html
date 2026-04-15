@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>向陽國際商旅 | Sunshine International Business Travel</title>
+    <style>
+        :root {
+            --orange-start: #f7b733;
+            --orange-end:   #e0521a;
+            --grad: linear-gradient(135deg, #f7b733, #e0521a);
+            --text-dark: #222;
+            --text-mid:  #555;
+            --text-light: #999;
+            --bg-white: #ffffff;
+            --bg-soft:  #fdf8f3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Hiragino Sans', 'Noto Sans SC', 'PingFang SC', sans-serif; color: var(--text-dark); background: #fff; }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky; top: 0; z-index: 1000;
+            padding: 14px 6%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+        }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo img { height: 44px; width: 44px; object-fit: contain; }
+        .nav-logo-text { line-height: 1.2; }
+        .nav-logo-text .en { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--text-dark); }
+        .nav-logo-text .zh { font-size: 11px; color: var(--text-mid); }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .lang-btn {
+            cursor: pointer; font-size: 13px; color: var(--text-mid);
+            border: 1px solid #ddd; padding: 5px 14px; border-radius: 20px;
+            transition: 0.2s;
+        }
+        .lang-btn:hover { border-color: var(--orange-start); color: var(--orange-end); }
+        .nav-cta {
+            padding: 8px 22px; border-radius: 24px;
+            background: var(--grad); color: #fff;
+            font-size: 13px; font-weight: 700; text-decoration: none;
+            box-shadow: 0 3px 12px rgba(224,82,26,0.3);
+            transition: 0.2s; white-space: nowrap;
+        }
+        .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 88vh;
+            background: url('https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.45) 60%, rgba(255,248,240,0.7) 100%);
+        }
+        .hero-content { position: relative; z-index: 1; padding: 0 24px; max-width: 780px; }
+        .hero-logo { width: 110px; height: 110px; object-fit: contain; margin-bottom: 16px; filter: drop-shadow(0 4px 16px rgba(247,183,51,0.4)); }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; color: #1a1a1a; margin-bottom: 8px; letter-spacing: 2px; }
+        .hero .en-name { font-size: 1rem; letter-spacing: 3px; color: var(--text-mid); text-transform: uppercase; margin-bottom: 20px; font-weight: 600; }
+        .hero-divider { width: 60px; height: 3px; background: var(--grad); border-radius: 2px; margin: 0 auto 22px; }
+        .hero p { font-size: 1.1rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 36px; }
+        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            padding: 15px 38px; border-radius: 30px;
+            background: var(--grad); color: #fff;
+            font-weight: 700; font-size: 15px; text-decoration: none;
+            box-shadow: 0 6px 20px rgba(224,82,26,0.35);
+            transition: 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+        .btn-ghost {
+            padding: 15px 38px; border-radius: 30px;
+            border: 2px solid #aaa; color: var(--text-dark);
+            font-weight: 700; font-size: 15px; text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-ghost:hover { border-color: var(--orange-end); color: var(--orange-end); }
+
+        /* ── TRUST BAR ── */
+        .trust-bar {
+            background: var(--grad);
+            padding: 18px 6%;
+            display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;
+        }
+        .trust-item { color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .trust-item span { font-size: 20px; }
+
+        /* ── SECTION BASE ── */
+        .section { padding: 80px 8%; }
+        .section-header { text-align: center; margin-bottom: 55px; }
+        .section-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange-end); font-weight: 700; margin-bottom: 10px; }
+        .section-title { font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; }
+        .section-line { width: 50px; height: 3px; background: var(--grad); border-radius: 2px; margin: 0 auto; }
+
+        /* ── SERVICES ── */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+        .svc-card {
+            padding: 40px 32px; border-radius: 20px;
+            background: var(--bg-soft);
+            border: 1.5px solid transparent;
+            transition: all 0.3s;
+        }
+        .svc-card:hover {
+            background: #fff;
+            border-color: rgba(247,183,51,0.3);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+            transform: translateY(-6px);
+        }
+        .svc-icon { font-size: 42px; margin-bottom: 20px; }
+        .svc-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+        .svc-card p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; }
+
+        /* ── MAP SECTION ── */
+        .map-wrap {
+            background: var(--bg-soft);
+            border-radius: 30px;
+            padding: 60px 6%;
+            display: flex; align-items: center; gap: 50px; flex-wrap: wrap;
+        }
+        .map-text { flex: 1; min-width: 280px; }
+        .map-text .section-label { text-align: left; }
+        .map-text h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 16px; }
+        .map-text p { color: var(--text-mid); line-height: 1.8; margin-bottom: 28px; font-size: 0.95rem; }
+        .map-frame { flex: 1; min-width: 280px; }
+        .map-card {
+            background: #fff; padding: 12px; border-radius: 20px;
+            box-shadow: 0 16px 50px rgba(0,0,0,0.1);
+        }
+        .map-card iframe {
+            width: 100%; height: 320px; border: none;
+            border-radius: 14px; display: block;
+        }
+
+        /* ── CONTACT ── */
+        .contact-cards { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
+        .contact-card {
+            background: var(--bg-soft); border-radius: 20px;
+            padding: 36px 40px; text-align: center; min-width: 180px;
+            border: 1.5px solid transparent;
+            transition: 0.3s; text-decoration: none; color: inherit;
+        }
+        .contact-card:hover {
+            background: #fff;
+            border-color: rgba(247,183,51,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+            transform: translateY(-4px);
+        }
+        .contact-circle {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: var(--grad);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px; color: #fff; font-weight: 800;
+            box-shadow: 0 4px 14px rgba(224,82,26,0.3);
+        }
+        .contact-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+        .contact-card p { font-size: 13px; color: var(--text-mid); }
+
+        /* ── ABOUT ── */
+        .about-wrap { background: #1a1a1a; color: #fff; border-radius: 30px; padding: 70px 8%; text-align: center; }
+        .about-wrap .section-label { color: var(--orange-start); }
+        .about-wrap h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 20px; }
+        .about-wrap p { color: #bbb; line-height: 1.9; max-width: 680px; margin: 0 auto 36px; font-size: 0.97rem; }
+        .about-stats { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+        .stat { }
+        .stat-num { font-size: 2.5rem; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { font-size: 13px; color: #999; margin-top: 4px; }
+
+        /* ── FOOTER ── */
+        footer { padding: 36px 6%; background: #111; text-align: center; }
+        footer img { height: 40px; object-fit: contain; margin-bottom: 12px; opacity: 0.7; }
+        footer p { font-size: 12px; color: #555; line-height: 1.8; }
+
+        /* ── RESP ── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 0.95rem; }
+            .trust-bar { gap: 24px; }
+            .section { padding: 55px 5%; }
+            .map-wrap { flex-direction: column; }
+            .about-stats { gap: 36px; }
+        }
+        @media (max-width: 480px) {
+            .nav-cta { display: none; }
+            .hero h1 { font-size: 1.7rem; }
+            .about-stats { gap: 24px; }
+            .stat-num { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a class="nav-logo" href="#">
+        <img src="https://sc01.alicdn.com/kf/S73d3b1cbe811405d9f8a039ad807034ew.png" alt="Logo">
+        <div class="nav-logo-text">
+            <div class="en" id="nav-en">SUNSHINE TRAVEL</div>
+            <div class="zh" id="nav-zh">向陽國際商旅</div>
+        </div>
+    </a>
+    <div class="nav-right">
+        <div class="lang-btn" onclick="toggleLang()" id="lang-btn">English</div>
+        <a href="#contact" class="nav-cta" id="nav-cta">立即咨询</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <img class="hero-logo" src="https://sc01.alicdn.com/kf/S73d3b1cbe811405d9f8a039ad807034ew.png" alt="Logo">
+        <h1 id="hero-h1">向陽國際商旅</h1>
+        <div class="en-name" id="hero-en">Sunshine International Business Travel</div>
+        <div class="hero-divider"></div>
+        <p id="hero-p">专业日本正规包车服务<br>为全球游客提供安全舒适的全境出行解决方案</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-primary" id="hero-cta">立即咨询</a>
+            <a href="https://map.sunshinejapantour.com" target="_blank" class="btn-ghost" id="hero-map">查看地图导航</a>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <div class="trust-item"><span>✅</span> <span id="t1">正规绿牌车辆</span></div>
+    <div class="trust-item"><span>🌏</span> <span id="t2">全球客户服务</span></div>
+    <div class="trust-item"><span>🕐</span> <span id="t3">24小时响应</span></div>
+    <div class="trust-item"><span>🗾</span> <span id="t4">日本全境覆盖</span></div>
+</div>
+
+<!-- SERVICES -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-label" id="s-label">OUR SERVICES</div>
+        <div class="section-title" id="s-title">我们的服务</div>
+        <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+        <div class="svc-card">
+            <div class="svc-icon">🚐</div>
+            <h3 id="s1h">日本全境包车</h3>
+            <p id="s1p">提供 5 至 45 座正规绿牌车辆，资深多语言司导全程陪同，打造专属您的私人旅程，舒适、自由、无忧。</p>
+        </div>
+        <div class="svc-card">
+            <div class="svc-icon">✈️</div>
+            <h3 id="s2h">机场接送服务</h3>
+            <p id="s2p">羽田、成田、关西、新千岁等全日本各大机场，准时接送，实时航班追踪，下机即可出发，零等待。</p>
+        </div>
+        <div class="svc-card">
+            <div class="svc-icon">💼</div>
+            <h3 id="s3h">商务定制 / 自由行</h3>
+            <p id="s3p">专业行程规划，满足企业考察、团队旅游、家庭出行、深度自由行等多样化需求，定制属于您的完美旅程。</p>
+        </div>
+    </div>
+</section>
+
+<!-- MAP -->
+<section class="section" style="padding-top:0;">
+    <div class="map-wrap">
+        <div class="map-text">
+            <div class="section-label">INTERACTIVE MAP</div>
+            <h2 id="map-h">日本全境导航地图</h2>
+            <p id="map-p">我们专为游客打造的互动地图，覆盖日本 9 大地区，点击选择目的地，一键获取当地包车服务。操作简单，多语言支持，轻松规划您的完美行程。</p>
+            <a href="https://map.sunshinejapantour.com" target="_blank" class="btn-primary" id="map-btn">打开地图导航 →</a>
+        </div>
+        <div class="map-frame">
+            <div class="map-card">
+                <iframe src="https://map.sunshinejapantour.com" title="Japan Map"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <div class="section-header">
+        <div class="section-label">CONTACT US</div>
+        <div class="section-title" id="c-title">联系我们</div>
+        <div class="section-line"></div>
+    </div>
+    <div class="contact-cards">
+        <a href="https://wa.me/818046518659" class="contact-card" target="_blank">
+            <div class="contact-circle">W</div>
+            <h4>WhatsApp</h4>
+            <p>+81 80-4651-8659</p>
+        </a>
+        <a href="https://line.me/ti/p/~818046518659" class="contact-card" target="_blank">
+            <div class="contact-circle">L</div>
+            <h4>LINE</h4>
+            <p>+81 80-4651-8659</p>
+        </a>
+        <div class="contact-card">
+            <div class="contact-circle">微</div>
+            <h4>微信 WeChat</h4>
+            <p>mohule-jiyi</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" style="padding-top:0;">
+    <div class="about-wrap">
+        <div class="section-label">ABOUT US</div>
+        <h2 id="a-title">关于向陽國際商旅</h2>
+        <p id="a-p">向陽國際商旅有限公司（Sunshine International Business Travel Limited）是一家扎根日本、服务全球的专业旅游出行公司。我们以"安全、专业、贴心"为服务理念，为来自世界各地的旅客提供高品质的包车出行解决方案。</p>
+        <div class="about-stats">
+            <div class="stat">
+                <div class="stat-num">9</div>
+                <div class="stat-label" id="stat1">覆盖大地区</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">24H</div>
+                <div class="stat-label" id="stat2">全天候服务</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">7</div>
+                <div class="stat-label" id="stat3">语言服务支持</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-label" id="stat4">正规合规车辆</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <img src="https://sc01.alicdn.com/kf/S73d3b1cbe811405d9f8a039ad807034ew.png" alt="Logo">
+    <p>© 2024 向陽國際商旅有限公司 · Sunshine International Business Travel Limited<br>
+    <a href="https://map.sunshinejapantour.com" style="color:#666;font-size:12px;">map.sunshinejapantour.com</a></p>
+</footer>
+
+<script>
+const LANG = {
+    zh: {
+        navEn: "SUNSHINE TRAVEL", navZh: "向陽國際商旅", btn: "English", cta: "立即咨询",
+        h1: "向陽國際商旅", enName: "Sunshine International Business Travel",
+        heroPara: "专业日本正规包车服务<br>为全球游客提供安全舒适的全境出行解决方案",
+        heroCta: "立即咨询", heroMap: "查看地图导航",
+        t1:"正规绿牌车辆", t2:"全球客户服务", t3:"24小时响应", t4:"日本全境覆盖",
+        sTitle:"我们的服务",
+        s1h:"日本全境包车", s1p:"提供 5 至 45 座正规绿牌车辆，资深多语言司导全程陪同，打造专属您的私人旅程，舒适、自由、无忧。",
+        s2h:"机场接送服务", s2p:"羽田、成田、关西、新千岁等全日本各大机场，准时接送，实时航班追踪，下机即可出发，零等待。",
+        s3h:"商务定制 / 自由行", s3p:"专业行程规划，满足企业考察、团队旅游、家庭出行、深度自由行等多样化需求。",
+        mapH:"日本全境导航地图", mapP:"我们专为游客打造的互动地图，覆盖日本 9 大地区，点击选择目的地，一键获取当地包车服务。", mapBtn:"打开地图导航 →",
+        cTitle:"联系我们",
+        aTitle:"关于向陽國際商旅",
+        aPara:"向陽國際商旅有限公司（Sunshine International Business Travel Limited）是一家扎根日本、服务全球的专业旅游出行公司。我们以"安全、专业、贴心"为服务理念，为来自世界各地的旅客提供高品质的包车出行解决方案。",
+        stat1:"覆盖大地区", stat2:"全天候服务", stat3:"语言服务支持", stat4:"正规合规车辆"
+    },
+    en: {
+        navEn: "SUNSHINE TRAVEL", navZh: "International Business Travel", btn: "简体中文", cta: "Contact Us",
+        h1: "Sunshine Int'l Travel", enName: "Sunshine International Business Travel Limited",
+        heroPara: "Professional Licensed Charter Car Service in Japan<br>Safe, Comfortable & Reliable Travel Solutions for Global Visitors",
+        heroCta: "Contact Us", heroMap: "View Map Navigator",
+        t1:"Licensed Green-plate Vehicles", t2:"Global Clientele", t3:"24/7 Response", t4:"All Japan Coverage",
+        sTitle:"Our Services",
+        s1h:"Full Japan Charter", s1p:"5–45 seat licensed vehicles with experienced multilingual drivers — your private journey, your way.",
+        s2h:"Airport Transfer", s2p:"Punctual pickups at Haneda, Narita, Kansai, Chitose and all major airports with real-time flight tracking.",
+        s3h:"Business & FIT Tours", s3p:"Tailored itineraries for corporate inspections, group tours, family holidays, and deep independent travel.",
+        mapH:"Japan Interactive Navigation Map", mapP:"Our custom-built interactive map covers all 9 regions of Japan. Tap your destination to instantly access charter car services.", mapBtn:"Open Map Navigator →",
+        cTitle:"Contact Us",
+        aTitle:"About Sunshine Int'l Travel",
+        aPara:"Sunshine International Business Travel Limited is a Japan-based travel company serving global clients. With a mission of safety, professionalism and care, we deliver premium chartered transport solutions to travelers from around the world.",
+        stat1:"Major Regions", stat2:"24/7 Service", stat3:"Languages Supported", stat4:"Licensed Vehicles"
+    }
+};
+
+let cur = 'zh';
+function toggleLang() {
+    cur = cur === 'zh' ? 'en' : 'zh';
+    apply();
+}
+function apply() {
+    const c = LANG[cur];
+    document.getElementById('nav-en').textContent = c.navEn;
+    document.getElementById('nav-zh').textContent = c.navZh;
+    document.getElementById('lang-btn').textContent = c.btn;
+    document.getElementById('nav-cta').textContent = c.cta;
+    document.getElementById('hero-h1').textContent = c.h1;
+    document.getElementById('hero-en').textContent = c.enName;
+    document.getElementById('hero-p').innerHTML = c.heroPara;
+    document.getElementById('hero-cta').textContent = c.heroCta;
+    document.getElementById('hero-map').textContent = c.heroMap;
+    document.getElementById('t1').textContent = c.t1;
+    document.getElementById('t2').textContent = c.t2;
+    document.getElementById('t3').textContent = c.t3;
+    document.getElementById('t4').textContent = c.t4;
+    document.getElementById('s-title').textContent = c.sTitle;
+    document.getElementById('s1h').textContent = c.s1h; document.getElementById('s1p').textContent = c.s1p;
+    document.getElementById('s2h').textContent = c.s2h; document.getElementById('s2p').textContent = c.s2p;
+    document.getElementById('s3h').textContent = c.s3h; document.getElementById('s3p').textContent = c.s3p;
+    document.getElementById('map-h').textContent = c.mapH;
+    document.getElementById('map-p').textContent = c.mapP;
+    document.getElementById('map-btn').textContent = c.mapBtn;
+    document.getElementById('c-title').textContent = c.cTitle;
+    document.getElementById('a-title').textContent = c.aTitle;
+    document.getElementById('a-p').textContent = c.aPara;
+    document.getElementById('stat1').textContent = c.stat1;
+    document.getElementById('stat2').textContent = c.stat2;
+    document.getElementById('stat3').textContent = c.stat3;
+    document.getElementById('stat4').textContent = c.stat4;
+}
+</script>
+</body>
+</html>
